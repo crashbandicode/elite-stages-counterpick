@@ -47,7 +47,7 @@ it, each plugin's own page, Performance, Window Options) until
 press **Left** or **Right** to change the selected row. Up and Down move
 between rows.
 
-![Stages + Counterpick in Deluxe's window: ZR + Right turns Legal stages On, then Battlefield is unchecked with ZR + Left and checked again with ZR + Right](docs/media/stages-counterpick-page.gif)
+<video src="https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/media/blob/0bc9b5ec4f05c3eacee1e1c11a1fe87cc1cf178e" aria-label="Stages + Counterpick in Deluxe&#x27;s window: ZR + Right turns Legal stages On, then Battlefield is unchecked with ZR + Left and checked again with ZR + Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/stages-counterpick-page.mp4)
 
 *Training in Eden, 2026-11-13, the v0.1.0-alpha.3 release NRO (`584a3699…`)
 with Online Deluxe 0.10.5 (`hide_plugin_pages` removed from its config so the
@@ -55,9 +55,9 @@ page shows): ZR + Right sets **Legal stages** On, Down, ZR + Left unchecks
 Battlefield, ZR + Right checks it again; `settings.toml` is rewritten each
 time. The window (top right) is repeated 2× at the top left so it reads; the
 controller at the bottom is Smash Gamepad Overlay showing the inputs. The pool's
-effect on the game's stage pick is in the next GIF.*
+effect on the game's stage pick is in the next clip.*
 
-![The Stages + Counterpick page with Legal stages On and only Lylat Cruise checked, then a Quickplay match that starts on Lylat Cruise](docs/media/stages-pool-lylat.gif)
+<video src="https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/media/blob/5cd9fbde4f7aaaee49433a9916f086d38ce917f3" aria-label="The Stages + Counterpick page with Legal stages On and only Lylat Cruise checked, then a Quickplay match that starts on Lylat Cruise" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/stages-pool-lylat.mp4)
 
 *A LAN-online Quickplay match in Eden, 2026-11-13, the same release NRO on
 both players, each with `settings.toml` set to `enabled = true` and only
@@ -188,7 +188,7 @@ Not yet proven:
   Quickplay.
 - The stage pool on its own, beyond one match: with a Lylat Cruise-only pool
   on both peers, one emulator LAN-online Quickplay match loaded Lylat Cruise
-  (the GIF above). One match does not show that an unchecked stage is never
+  (the clip above). One match does not show that an unchecked stage is never
   picked. The other matches above checked the counterpick.
 - Compatibility with arbitrary opponent mods.
 
