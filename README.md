@@ -13,28 +13,58 @@ The counterpick requires the stage pool to be enabled. Enabling the pool alone
 never turns the counterpick on. With no settings files yet, both features
 start disabled.
 
-**Status: experimental and unstable until physical-Switch review.** Read
+**Experimental. Physical Switch testing is pending.** Read
 [Validation](#validation) before relying on it. Download the emulator-tested
 build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
 The release ZIP holds only this plugin's NRO. Install Online Deluxe from
 [its own release](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/latest).
 
-## Requirements and installation
+## Current release
 
-- Tested on: Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
-- Requires Skyline.
-- **Remove the original Elite Legal Stages NRO.** This plugin replaces it and
-  hooks the same game function. If another plugin already owns that hook, this
-  plugin refuses to install its own hook.
-- Online Deluxe 0.5.3 or later for the settings page; 0.8.0 or later shows the
-  status table described below. Deluxe draws the page; this plugin draws
-  nothing itself. Without Deluxe there is no page, but the stage pool and the
-  counterpick still work from their files. Details are in
-  [CONFIGURATION.md](CONFIGURATION.md#the-deluxe-page).
+Legal Stages + Loser Counterpick **v0.1.0-alpha.3** (2026-10-24) is an experimental release for players who want to see stage-pool, results and save status in Online Deluxe.
 
-Copy `libelite_stages_counterpick.nro` from the release (or build it, see
-[Building](#building)) to
-`sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`.
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [Atmosphère p1](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a failed module load. |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | [Skyline fork](https://git.syntaxbyexample.com/intpa/skyline) | Protects the logger queue from simultaneous access. |
+| Online Deluxe (menu only) | [0.8.0+ for the status table](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/latest) | — | — |
+
+### Install
+
+1. Close Smash. Remove `libelite_legal_stages_public.nro` from `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/` if installed.
+2. Download [legal-stages-counterpick-0.1.0-alpha.3-UNSTABLE.zip](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.3), open it and copy its `atmosphere` folder to the SD card root. The installed file is `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libelite_stages_counterpick.nro`.
+3. Keep `settings.toml` and `counterpick.cfg` in `sd:/ultimate/elite-legal-stages-public/`. Install Online Deluxe separately if you want the menu.
+
+The separate NRO is an alternative to the ZIP. The separate `BUILD-INFO.json` and `SHA256SUMS` also stay on your computer.
+
+**Update** — Replace the existing `libelite_stages_counterpick.nro` in that folder. Keep your settings and rankings.
+
+**Uninstall** — Delete `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libelite_stages_counterpick.nro`.
+
+### What changed
+
+| Change | Guide |
+| --- | --- |
+| Read Pool, Results and Save at a glance. | [Settings](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/src/tag/v0.1.0-alpha.3/CONFIGURATION.md) |
+| Move between editable settings without landing on status cells. | [Settings](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/src/tag/v0.1.0-alpha.3/CONFIGURATION.md) |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Read Pool, Results and Save at a glance. | No | Yes |
+| Move between editable settings without landing on status cells. | No | Yes |
+
+### Known limits
+
+- Use Online Deluxe 0.8.0 or later for the table. Older compatible versions show plain text.
+- Counterpick requires your Preferred Rules, an enabled legal pool and an accepted 1v1 rematch. [Details](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/src/tag/v0.1.0-alpha.3/README.md).
+
+Previous releases: [v0.1.0-alpha.2](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.2) · [v0.1.0-alpha.1](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.1).
 
 ## In-game menu
 
@@ -49,22 +79,11 @@ between rows.
 
 <video src="https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/media/blob/0bc9b5ec4f05c3eacee1e1c11a1fe87cc1cf178e" aria-label="Stages + Counterpick in Deluxe&#x27;s window: ZR + Right turns Legal stages On, then Battlefield is unchecked with ZR + Left and checked again with ZR + Right" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/stages-counterpick-page.mp4)
 
-*Training in Eden, 2026-11-13, the v0.1.0-alpha.3 release NRO (`584a3699…`)
-with Online Deluxe 0.10.5 (`hide_plugin_pages` removed from its config so the
-page shows): ZR + Right sets **Legal stages** On, Down, ZR + Left unchecks
-Battlefield, ZR + Right checks it again; `settings.toml` is rewritten each
-time. The window (top right) is repeated 2× at the top left so it reads; the
-controller at the bottom is Smash Gamepad Overlay showing the inputs. The pool's
-effect on the game's stage pick is in the next clip.*
+*In Eden, change the legal stage pool in Online Deluxe.*
 
 <video src="https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/media/blob/5cd9fbde4f7aaaee49433a9916f086d38ce917f3" aria-label="The Stages + Counterpick page with Legal stages On and only Lylat Cruise checked, then a Quickplay match that starts on Lylat Cruise" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/stages-pool-lylat.mp4)
 
-*A LAN-online Quickplay match in Eden, 2026-11-13, the same release NRO on
-both players, each with `settings.toml` set to `enabled = true` and only
-`fox_lylatcruise`. Both profiles' Preferred Rules use the stage form Hazards
-Off, so the stage loads in its normal form. Part 1: L + R + Down to the page
-(enlarged at the top), Legal stages On and only Lylat Cruise On. Part 2: the
-match's countdown on Lylat Cruise. Both games logged the same stage.*
+*In Eden, a Lylat-only pool selects Lylat Cruise.*
 
 Each accepted change is written by the settings worker. The draw thread does
 not write files. A refused or failed write leaves the previous file in place
