@@ -1,6 +1,6 @@
 # Legal Stages + Loser Counterpick
 
-An experimental standalone Skyline plugin for Smash Ultimate 13.0.5. It has two
+A standalone Skyline plugin for Smash Ultimate 13.0.5. It has two
 separate features:
 
 - **Legal stage pool** limits the stages the game may pick to the ones you
@@ -15,13 +15,13 @@ start disabled.
 
 **Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
 
-See [Validation](#validation). Download the experimental build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
+See [Validation](#validation). Download the build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
 The release ZIP holds only this plugin's NRO. Install Online Deluxe from
 [its own release](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/latest).
 
 ## Current release
 
-Legal Stages + Loser Counterpick **v0.1.0-alpha.3** (2026-10-24) is an experimental release for players who want to see stage-pool, results and save status in Online Deluxe.
+Legal Stages + Loser Counterpick **v0.1.0-alpha.3** (2026-10-24) is a release for players who want to see stage-pool, results and save status in Online Deluxe.
 
 ### What you need
 
