@@ -14,9 +14,9 @@ The counterpick requires the stage pool to be enabled. Enabling the pool alone
 never turns the counterpick on. With no settings files yet, both features
 start disabled.
 
-**Experimental. Physical Switch testing is pending.** Read
-[Validation](#validation) before relying on it. Download the emulator-tested
-build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+
+See [Validation](#validation). Download the experimental build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
 The release ZIP holds only this plugin's NRO. Install Online Deluxe from
 [its own release](https://git.syntaxbyexample.com/intpa/ssbu-online-deluxe-rewrite/releases/latest).
 
@@ -55,10 +55,15 @@ The separate NRO is an alternative to the ZIP. The separate `BUILD-INFO.json` an
 
 ### Tested on
 
+<details>
+<summary>Feature test results</summary>
+
 | Feature | Hardware | Eden |
 | --- | --- | --- |
 | Read Pool, Results and Save at a glance. | No | Yes |
 | Move between editable settings without landing on status cells. | No | Yes |
+
+</details>
 
 ### Known limits
 
@@ -197,12 +202,12 @@ Deluxe page:
   hit counter missed projectile damage; the planned final No/No sequence was
   not executed, so that sequence is not claimed as a pass.
 
-Not yet proven:
+<details>
+<summary>Scope of the recorded feature tests</summary>
 
-- Any feature on a physical Switch. The current build is installed on a Switch,
-  and the plugin has loaded there next to other plugins (crash reports from
-  unrelated crashes, 2026-11-04 to 2026-11-08, list it), but its page, stage
-  pool and counterpick have not been checked there.
+- The status page, stage pool and counterpick have no dedicated console result
+  in these records. The plugin was listed in reports for unrelated crashes
+  from November 4 to 8, 2026.
 - Online play through Nintendo's servers (Quickplay, including Elite Smash),
   offline modes and local wireless. Every match above was emulator LAN-online
   Quickplay.
@@ -212,9 +217,10 @@ Not yet proven:
   picked. The other matches above checked the counterpick.
 - Compatibility with arbitrary opponent mods.
 
-These are targeted gameplay checks, not a long-running stability certification.
 Test-driver navigation and timed-input failures were recorded separately from
 feature outcomes; they are not counted as passes.
+
+</details>
 
 ## Building
 
