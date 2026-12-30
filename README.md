@@ -14,7 +14,7 @@ The counterpick requires the stage pool to be enabled. Enabling the pool alone
 never turns the counterpick on. With no settings files yet, both features
 start disabled.
 
-**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+**Hardware tested:** An earlier build of the same code ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
 
 See [Validation](#validation). Download the build from [Forgejo Releases](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases).
 The release ZIP holds only this plugin's NRO. Install Online Deluxe from
@@ -22,7 +22,7 @@ The release ZIP holds only this plugin's NRO. Install Online Deluxe from
 
 ## Current release
 
-Legal Stages + Loser Counterpick **v0.1.0-alpha.3** (2026-10-24) is a release for players who want to see stage-pool, results and save status in Online Deluxe.
+Legal Stages + Loser Counterpick **v0.1.0** (2026-12-29) is the current release, for players who want a legal stage pool and an optional loser counterpick. Maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed.
 
 ### What you need
 
@@ -37,7 +37,7 @@ Legal Stages + Loser Counterpick **v0.1.0-alpha.3** (2026-10-24) is a release fo
 ### Install
 
 1. Close Smash. Remove `libelite_legal_stages_public.nro` from `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/` if installed.
-2. Download [legal-stages-counterpick-0.1.0-alpha.3-UNSTABLE.zip](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.3), open it and copy its `atmosphere` folder to the SD card root. The installed file is `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libelite_stages_counterpick.nro`.
+2. Download [legal-stages-counterpick-0.1.0.zip](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0), open it and copy its `atmosphere` folder to the SD card root. The installed file is `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libelite_stages_counterpick.nro`.
 3. Keep `settings.toml` and `counterpick.cfg` in `sd:/ultimate/elite-legal-stages-public/`. Install Online Deluxe separately if you want the menu.
 
 The separate NRO is an alternative to the ZIP. The separate `BUILD-INFO.json` and `SHA256SUMS` also stay on your computer.
@@ -69,8 +69,6 @@ The separate NRO is an alternative to the ZIP. The separate `BUILD-INFO.json` an
 
 - Use Online Deluxe 0.8.0 or later for the table. Older compatible versions show plain text.
 - Counterpick requires your Preferred Rules, an enabled legal pool and an accepted 1v1 rematch. [Details](README.md).
-
-Previous releases: [v0.1.0-alpha.2](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.2) · [v0.1.0-alpha.1](https://git.syntaxbyexample.com/intpa/elite-stages-counterpick/releases/tag/v0.1.0-alpha.1).
 
 ## In-game menu
 
